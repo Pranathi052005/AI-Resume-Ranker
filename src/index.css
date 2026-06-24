@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* HSL Color System - Premium Cyber Dark Palette */
+  --bg-deep: 224 24% 6%;
+  --bg-card: 224 24% 10%;
+  --bg-card-hover: 224 24% 14%;
+  --border-glass: 224 20% 20% / 0.4;
+  --border-glass-hover: 224 20% 30% / 0.6;
+  
+  /* Accents */
+  --accent-primary: 263 90% 64%; /* Electric Violet */
+  --accent-secondary: 180 100% 45%; /* Cyber Teal */
+  --accent-accent: 320 85% 60%; /* Hot Pink */
+  
+  /* Text states */
+  --text-primary: 0 0% 98%;
+  --text-secondary: 224 12% 76%;
+  --text-muted: 224 10% 50%;
+  
+  /* Utility status */
+  --color-success: 142 70% 45%;
+  --color-warning: 38 92% 50%;
+  --color-error: 0 84% 60%;
+  
+  /* Animations & transitions */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Fonts */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  /* Shadows */
+  --glow-primary: 0 0 20px hsla(var(--accent-primary), 0.25);
+  --glow-secondary: 0 0 20px hsla(var(--accent-secondary), 0.25);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+  
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: hsl(var(--bg-deep));
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(var(--accent-primary), 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, hsla(var(--accent-secondary), 0.08) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, hsla(var(--accent-accent), 0.03) 0px, transparent 60%);
+  background-attachment: fixed;
+  color: hsl(var(--text-primary));
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsla(var(--bg-deep), 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsla(var(--text-muted), 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsla(var(--accent-primary), 0.5);
+}
+
+/* Typography elements */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: hsl(var(--text-primary));
+}
+
+p {
+  color: hsl(var(--text-secondary));
+  line-height: 1.6;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: hsl(var(--accent-secondary));
+}
+
+pre {
+  font-family: var(--font-mono);
+  background: rgba(5, 5, 10, 0.85);
+  padding: 1.2rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-glass);
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: hsl(var(--text-secondary));
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+a {
+  color: hsl(var(--accent-secondary));
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+a:hover {
+  color: hsl(var(--accent-primary));
+  text-shadow: var(--glow-primary);
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseBorder {
+  0%, 100% { border-color: rgba(255, 255, 255, 0.1); }
+  50% { border-color: hsla(var(--accent-primary), 0.5); }
+}
+
+@keyframes scanLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.animate-fade {
+  animation: fadeIn var(--transition-fast) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp var(--transition-smooth) forwards;
+}
